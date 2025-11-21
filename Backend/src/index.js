@@ -4,6 +4,7 @@ import authRouter from './routes/auth.routes.js';
 import connectDb from './config/db.js';
 import cookieParser from 'cookie-parser';
 import messageRouter from './routes/message.route.js';
+import geminiRouter from './routes/gemini.route.js';
 import cors from 'cors'
 import { app, server } from './config/socket.js';
 
@@ -22,6 +23,7 @@ app.use(cors({
 
 app.use("/api/auth",authRouter)
 app.use("/api/message",messageRouter);
+app.use("/api/gemini", geminiRouter);
 
 
 connectDb().then(() => {

@@ -1,5 +1,5 @@
 import express from 'express';
-import { getAllContacts, getChatPartners, getMessagesByUserId, sendMessage } from '../controllers/message.controller.js';
+import { getAllContacts, getChatPartners, getMessagesByUserId, sendMessage, summarizeChat } from '../controllers/message.controller.js';
 import { protectedRoute } from '../middleware/auth.middleware.js';
 import { arcjetProtection } from '../middleware/arcjet.middleware.js';
 
@@ -16,5 +16,7 @@ messageRouter.get("/chats", getChatPartners);
 messageRouter.get("/:id", getMessagesByUserId);
 
 messageRouter.post("/send/:id", sendMessage);
+
+messageRouter.post("/summarize/:id", summarizeChat);
 
 export default messageRouter
